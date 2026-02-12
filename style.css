@@ -1,0 +1,110 @@
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+body {
+  height: 100vh;
+  background: #2f7f6f; /* dark mint green */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Container ---------- */
+.container {
+  text-align: center;
+}
+
+/* ---------- Hint Text ---------- */
+#hint {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  color: #e6fff8;
+}
+
+/* ---------- Cookie ---------- */
+.cookie {
+  width: 330px;
+  height: 330px;
+  margin: 60px auto;
+  cursor: pointer;
+
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  position: relative;
+  transition: all 0.6s ease;
+}
+
+/* Closed cookie */
+.cookie.closed {
+  background-image: url("cookie-closed.png");
+}
+
+/* Opened cookie – MUCH larger */
+.cookie.opened {
+  background-image: url("cookie-open.png");
+  width: 630px;
+  height: 450px;
+  transform: scale(1.08);
+}
+
+/* ---------- Fortune Text (Inside Cookie) ---------- */
+.fortune-text {
+  position: absolute;
+  top: 45%;
+  left: 51%;
+  transform: translate(-50%, -50%);
+
+  width: 30%;
+  text-align: center;
+
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: #333;
+
+  animation: fadeIn 1s ease;
+}
+
+/* Hide initially */
+.hidden {
+  display: none;
+}
+
+/* ---------- Reload Hint ---------- */
+.reload {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: #c8f3e5;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Optional small screen adjustment */
+@media (max-width: 600px) {
+  .cookie {
+    width: 180px;
+    height: 180px;
+  }
+
+  #fortune {
+    font-size: 1.15rem;
+  }
+}
